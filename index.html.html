@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madan Adhikari — Data Analyst & Hospitality Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500;600&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+:root{
+  --navy:    #0f1923;
+  --navy2:   #162030;
+  --gold:    #c9a84c;
+  --gold2:   #e8c97a;
+  --cream:   #f5f0e8;
+  --cream2:  #ede7d8;
+  --ivory:   #faf7f2;
+  --muted:   #8a8070;
+  --faint:   #d4c9b0;
+  --border:  rgba(201,168,76,0.18);
+  --bordersm:rgba(201,168,76,0.08);
+}
+
+*,a{cursor:none!important}
+#CUR{
+  position:fixed;top:0;left:0;z-index:9999;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--gold);pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:width .3s,height .3s,background .3s,border .3s;
+}
+#CUR.on{
+  width:36px;height:36px;
+  background:transparent;
+  border:1px solid var(--gold);
+}
+
+body{
+  font-family:'Jost',sans-serif;
+  background:var(--ivory);
+  color:var(--navy);
+  overflow-x:hidden;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:700;
+  padding:18px 64px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(15,25,35,0.97);
+  border-bottom:1px solid var(--border);
+}
+.n-logo{
+  font-family:'Cinzel',serif;
+  font-size:16px;font-weight:600;
+  letter-spacing:3px;color:var(--cream);text-decoration:none;
+  text-transform:uppercase;
+}
+.n-logo span{color:var(--gold);}
+.n-links{display:flex;gap:36px;list-style:none;}
+.n-links a{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(245,240,232,.45);text-decoration:none;transition:color .25s;
+}
+.n-links a:hover{color:var(--gold);}
+.n-badge{
+  display:flex;align-items:center;gap:8px;
+  font-size:9px;letter-spacing:2.5px;text-transform:uppercase;
+  color:rgba(245,240,232,.4);
+}
+.n-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:bk 2.2s ease infinite;}
+@keyframes bk{0%,100%{opacity:1}55%{opacity:.2}}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  background:var(--navy);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  overflow:hidden;
+}
+
+/* diagonal golden slash */
+.hero::after{
+  content:'';
+  position:absolute;
+  top:0;bottom:0;
+  left:50%;
+  width:2px;
+  background:linear-gradient(to bottom, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+  opacity:.25;
+  transform:rotate(8deg) translateX(-50%);
+  pointer-events:none;
+}
+
+/* subtle texture */
+.hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image: radial-gradient(ellipse at 20% 50%, rgba(201,168,76,.05) 0%, transparent 60%),
+                    radial-gradient(ellipse at 80% 50%, rgba(201,168,76,.03) 0%, transparent 60%);
+  pointer-events:none;
+}
+
+/* ornamental corner marks */
+.hero-ornament{
+  position:absolute;
+  width:60px;height:60px;
+  pointer-events:none;
+}
+.hero-ornament.tl{top:80px;left:40px;border-top:1px solid var(--gold);border-left:1px solid var(--gold);opacity:.3;}
+.hero-ornament.br{bottom:40px;right:40px;border-bottom:1px solid var(--gold);border-right:1px solid var(--gold);opacity:.3;}
+
+.hero-left{
+  display:flex;flex-direction:column;
+  justify-content:center;
+  padding:120px 64px 80px;
+  position:relative;z-index:1;
+}
+
+.h-eyebrow{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:36px;
+}
+.h-ey-line{width:32px;height:1px;background:var(--gold);opacity:.6;}
+.h-ey-txt{
+  font-size:9px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);font-family:'Cinzel',serif;
+}
+
+.hero-name{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(48px,5.5vw,78px);
+  font-weight:400;line-height:.95;
+  color:var(--cream);
+  letter-spacing:-1px;
+  margin-bottom:6px;
+}
+.hero-name em{
+  font-style:italic;
+  color:var(--gold);
+}
+
+.hero-divider{
+  width:60px;height:1px;
+  background:linear-gradient(to right, var(--gold), transparent);
+  margin:28px 0;
+}
+
+.hero-title{
+  font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  color:rgba(245,240,232,.45);
+  margin-bottom:24px;
+  line-height:2;
+}
+
+.hero-tagline{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(16px,1.8vw,20px);
+  font-style:italic;
+  color:rgba(245,240,232,.35);
+  line-height:1.65;
+  max-width:380px;
+  margin-bottom:52px;
+}
+
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+
+.b-gold{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:14px 36px;
+  background:var(--gold);color:var(--navy);
+  font-family:'Jost',sans-serif;
+  font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  text-decoration:none;
+  position:relative;overflow:hidden;transition:all .35s;
+}
+.b-gold::after{content:'';position:absolute;inset:0;background:var(--gold2);transform:translateX(-100%);transition:transform .35s ease;}
+.b-gold:hover::after{transform:translateX(0);}
+.b-gold span{position:relative;z-index:1;}
+
+.b-ghost{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:13px 36px;
+  border:1px solid rgba(201,168,76,.35);
+  color:var(--cream);
+  font-family:'Jost',sans-serif;
+  font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;
+  text-decoration:none;transition:all .3s;
+}
+.b-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+/* hero right — stats panel */
+.hero-right{
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding:120px 64px 80px;
+  position:relative;z-index:1;
+  gap:0;
+}
+
+/* photo placeholder */
+.hero-photo-wrap{
+  position:relative;margin-bottom:48px;
+}
+.hero-photo{
+  width:180px;height:180px;border-radius:50%;
+  object-fit:cover;object-position:center top;
+  border:1px solid var(--gold);
+  display:block;
+  box-shadow:0 0 0 8px rgba(201,168,76,.08), 0 20px 60px rgba(0,0,0,.4);
+}
+.hero-photo-placeholder{
+  width:180px;height:180px;border-radius:50%;
+  background:rgba(201,168,76,.06);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:8px;
+  color:rgba(201,168,76,.4);
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  box-shadow:0 0 0 8px rgba(201,168,76,.04), 0 20px 60px rgba(0,0,0,.4);
+}
+.hero-photo-placeholder span{font-size:28px;opacity:.3;}
+
+/* rotating ring */
+.photo-ring{
+  position:absolute;top:-10px;left:-10px;right:-10px;bottom:-10px;
+  border-radius:50%;
+  border:1px solid rgba(201,168,76,.2);
+  animation:spin 22s linear infinite;
+}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.photo-ring::before{
+  content:'◆';
+  position:absolute;top:4px;left:50%;transform:translateX(-50%);
+  font-size:6px;color:var(--gold);opacity:.7;
+}
+
+.avail-badge{
+  position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+  background:var(--gold);color:var(--navy);
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  padding:5px 14px;white-space:nowrap;
+  font-weight:600;
+  display:flex;align-items:center;gap:6px;
+}
+
+/* stats row */
+.hero-stats{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);
+  width:100%;max-width:360px;
+}
+.h-stat{
+  background:var(--navy2);
+  padding:28px 24px;
+  display:flex;flex-direction:column;gap:6px;
+  transition:background .3s;
+}
+.h-stat:hover{background:rgba(201,168,76,.05);}
+.h-stat-n{
+  font-family:'Libre Baskerville',serif;
+  font-size:36px;font-weight:400;color:var(--gold);line-height:1;
+}
+.h-stat-n sup{font-size:18px;}
+.h-stat-l{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(245,240,232,.35);}
+
+/* scroll cue */
+.scroll-cue{
+  position:absolute;bottom:28px;left:64px;
+  display:flex;align-items:center;gap:12px;
+  color:rgba(245,240,232,.2);
+}
+.scroll-bar{
+  width:40px;height:1px;
+  background:linear-gradient(to right, var(--gold), transparent);
+  opacity:.4;
+}
+.scroll-txt{font-size:8px;letter-spacing:3px;text-transform:uppercase;}
+
+/* ── DIVIDER STRIPE ── */
+.gold-stripe{
+  background:var(--navy);
+  padding:16px 0;
+  overflow:hidden;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.stripe-track{
+  display:flex;gap:48px;width:max-content;
+  animation:tkr 22s linear infinite;
+}
+@keyframes tkr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.s-item{
+  font-family:'Cinzel',serif;
+  font-size:9px;letter-spacing:4px;text-transform:uppercase;
+  color:rgba(201,168,76,.4);white-space:nowrap;
+  display:flex;align-items:center;gap:20px;
+}
+.s-diamond{color:var(--gold);font-size:7px;opacity:.5;}
+
+/* ── ABOUT ── */
+.about-sect{
+  background:var(--ivory);
+  display:grid;grid-template-columns:1fr 1fr;
+  border-bottom:1px solid rgba(201,168,76,.1);
+}
+
+.ab-left{
+  padding:110px 64px;
+  display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid rgba(201,168,76,.1);
+}
+
+.sect-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:44px;}
+.se-num{font-family:'Cinzel',serif;font-size:10px;color:var(--gold);letter-spacing:2px;}
+.se-line{width:28px;height:1px;background:var(--gold);opacity:.4;}
+.se-txt{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+
+.ab-h{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(32px,3.5vw,48px);font-weight:400;line-height:1.1;
+  margin-bottom:28px;color:var(--navy);
+}
+.ab-h em{font-style:italic;color:var(--gold);}
+
+.ab-p{font-size:14px;line-height:1.95;color:rgba(15,25,35,.55);margin-bottom:18px;max-width:420px;}
+
+.ab-quote{
+  margin-top:36px;
+  padding:20px 24px;
+  border-left:2px solid var(--gold);
+  background:rgba(201,168,76,.04);
+}
+.ab-quote p{
+  font-family:'Libre Baskerville',serif;
+  font-size:15px;font-style:italic;
+  color:rgba(15,25,35,.5);line-height:1.7;
+}
+
+.ab-sig{
+  font-family:'Libre Baskerville',serif;
+  font-size:22px;font-style:italic;font-weight:400;
+  color:rgba(15,25,35,.08);
+  margin-top:44px;
+}
+
+.ab-right{
+  background:var(--cream2);
+  padding:110px 64px;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:32px;
+}
+
+.ab-fact{
+  display:flex;align-items:flex-start;gap:20px;
+  padding-bottom:28px;
+  border-bottom:1px solid rgba(201,168,76,.12);
+}
+.ab-fact:last-child{border-bottom:none;padding-bottom:0;}
+.ab-fact-icon{
+  font-size:22px;
+  width:44px;height:44px;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  filter:grayscale(0);
+}
+.ab-fact-body{}
+.ab-fact-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.ab-fact-text{font-size:14px;color:var(--navy);line-height:1.6;font-weight:500;}
+.ab-fact-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+
+/* ── EXPERIENCE ── */
+.exp-sect{
+  background:var(--navy);
+  padding:120px 64px;
+  border-bottom:1px solid var(--border);
+}
+
+.exp-hdr{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  padding-bottom:40px;
+  border-bottom:1px solid var(--border);
+}
+.exp-h{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(40px,5.5vw,72px);font-weight:400;line-height:.93;
+  color:var(--cream);
+}
+.exp-h em{font-style:italic;color:var(--gold);}
+.exp-note{font-size:12px;color:rgba(245,240,232,.3);max-width:170px;text-align:right;line-height:1.7;}
+
+.acc-list{display:flex;flex-direction:column;}
+.acc-item{border-bottom:1px solid var(--border);overflow:hidden;}
+
+.acc-head{
+  display:grid;
+  grid-template-columns:52px 1fr auto 44px;
+  align-items:center;gap:28px;
+  padding:36px 0;
+  cursor:pointer!important;
+  transition:background .25s,padding-left .3s;
+}
+.acc-head:hover{background:rgba(201,168,76,.04);padding-left:10px;}
+.acc-head:hover .acc-arr{color:var(--gold);}
+.acc-item.open .acc-head{background:rgba(201,168,76,.04);}
+
+.acc-num{
+  font-family:'Cinzel',serif;
+  font-size:10px;letter-spacing:2px;
+  color:rgba(245,240,232,.2);transition:color .3s;
+}
+.acc-item.open .acc-num{color:var(--gold);}
+
+.acc-title{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(20px,2.5vw,32px);font-weight:400;line-height:1;
+  color:var(--cream);
+}
+.acc-title small{
+  display:block;
+  font-family:'Jost',sans-serif;
+  font-size:10px;letter-spacing:1.5px;
+  color:rgba(245,240,232,.3);margin-top:6px;font-weight:400;
+  text-transform:uppercase;
+}
+
+.acc-chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;}
+.a-chip{
+  font-size:8px;letter-spacing:2px;text-transform:uppercase;
+  border:1px solid var(--border);padding:3px 9px;
+  color:rgba(201,168,76,.6);white-space:nowrap;
+}
+
+.acc-arr{
+  font-size:20px;
+  color:rgba(245,240,232,.2);
+  transition:transform .4s ease,color .3s;
+  font-weight:300;
+  display:flex;align-items:center;justify-content:center;
+}
+.acc-item.open .acc-arr{transform:rotate(45deg);color:var(--gold);}
+
+.acc-body{
+  max-height:0;overflow:hidden;
+  transition:max-height .55s cubic-bezier(.4,0,.2,1),padding .38s ease;
+  padding:0 0 0 80px;
+}
+.acc-item.open .acc-body{max-height:420px;padding:0 60px 44px 80px;}
+
+.acc-desc{
+  font-size:14px;line-height:1.95;
+  color:rgba(245,240,232,.45);
+  max-width:620px;margin-bottom:20px;
+}
+.acc-bullets{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:20px;}
+.acc-bullets li{
+  font-size:13px;color:rgba(245,240,232,.38);
+  padding-left:18px;position:relative;line-height:1.7;
+}
+.acc-bullets li::before{content:'◆';position:absolute;left:0;color:var(--gold);opacity:.5;font-size:7px;top:5px;}
+.acc-dtags{display:flex;flex-wrap:wrap;gap:8px;}
+.acc-dtag{
+  font-family:'Cinzel',serif;
+  font-size:8px;letter-spacing:2px;
+  color:rgba(201,168,76,.5);
+  border:1px solid rgba(201,168,76,.15);
+  padding:3px 10px;text-transform:uppercase;
+}
+
+/* ── SKILLS ── */
+.skills-sect{
+  background:var(--ivory);
+  padding:120px 64px;
+  border-bottom:1px solid rgba(201,168,76,.1);
+  position:relative;overflow:hidden;
+}
+.skills-sect::after{
+  content:'SKILLS';
+  position:absolute;bottom:-20px;right:-10px;
+  font-family:'Cinzel',serif;
+  font-size:180px;font-weight:700;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(201,168,76,.04);
+  user-select:none;pointer-events:none;
+}
+
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:64px;}
+
+.sk-card{
+  background:var(--cream2);padding:36px;
+  display:flex;flex-direction:column;gap:16px;
+  border:1px solid rgba(201,168,76,.1);
+  position:relative;overflow:hidden;transition:background .3s,transform .3s;
+}
+.sk-card::before{
+  content:'';position:absolute;bottom:0;left:0;
+  height:2px;width:0;
+  background:linear-gradient(to right, var(--gold), var(--gold2));
+  transition:width .4s ease;
+}
+.sk-card:hover::before{width:100%;}
+.sk-card:hover{background:var(--ivory);transform:translateY(-2px);}
+
+.sk-ico{font-size:22px;}
+.sk-nm{
+  font-family:'Libre Baskerville',serif;
+  font-size:17px;font-weight:400;color:var(--navy);
+}
+.sk-chips{display:flex;flex-wrap:wrap;gap:7px;}
+.sk-chip{
+  font-family:'Jost',sans-serif;
+  font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);
+}
+.sk-chip::before{content:'· ';color:var(--gold);opacity:.6;}
+
+/* ── EDUCATION ── */
+.edu-sect{
+  background:var(--cream2);
+  padding:120px 64px;
+  border-bottom:1px solid rgba(201,168,76,.1);
+}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:64px;}
+.edu-card{
+  background:var(--ivory);
+  padding:48px;
+  border:1px solid rgba(201,168,76,.12);
+  position:relative;overflow:hidden;
+  transition:box-shadow .3s;
+}
+.edu-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(to right, var(--gold), transparent);
+}
+.edu-card:hover{box-shadow:0 20px 60px rgba(201,168,76,.08);}
+
+.edu-badge{
+  display:inline-block;
+  font-family:'Cinzel',serif;
+  font-size:8px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);
+  border:1px solid rgba(201,168,76,.3);
+  padding:4px 12px;margin-bottom:24px;
+}
+.edu-deg{
+  font-family:'Libre Baskerville',serif;
+  font-size:20px;font-weight:400;line-height:1.2;
+  margin-bottom:8px;color:var(--navy);
+}
+.edu-school{font-size:12px;letter-spacing:1px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;}
+.edu-year{
+  font-family:'Cinzel',serif;
+  font-size:11px;color:var(--gold);margin-bottom:20px;letter-spacing:2px;
+}
+.edu-note{font-size:13px;color:rgba(15,25,35,.45);line-height:1.8;}
+
+/* ── CONTACT ── */
+.contact-sect{
+  background:var(--navy);
+  min-height:82vh;padding:120px 64px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+/* golden circles */
+.contact-sect::before{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:500px;height:500px;border-radius:50%;
+  border:1px solid rgba(201,168,76,.07);
+}
+.contact-sect::after{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:800px;height:800px;border-radius:50%;
+  border:1px solid rgba(201,168,76,.04);
+}
+
+.c-ey{
+  font-family:'Cinzel',serif;
+  font-size:9px;letter-spacing:5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:28px;position:relative;opacity:.7;
+}
+.c-h{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(44px,7vw,96px);font-weight:400;
+  line-height:.92;letter-spacing:-1px;
+  color:var(--cream);margin-bottom:40px;position:relative;
+}
+.c-h em{font-style:italic;color:var(--gold);}
+
+.c-sub{
+  font-size:14px;color:rgba(245,240,232,.38);
+  line-height:1.85;max-width:440px;margin-bottom:16px;position:relative;
+}
+.c-sub strong{color:var(--cream);font-weight:500;}
+
+.c-email{
+  font-family:'Libre Baskerville',serif;
+  font-size:16px;font-style:italic;color:var(--gold);
+  text-decoration:none;margin-bottom:48px;
+  display:block;position:relative;transition:opacity .3s;
+  padding-bottom:4px;
+  border-bottom:1px solid rgba(201,168,76,.2);
+}
+.c-email:hover{opacity:.6;}
+
+.c-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative;}
+
+/* ── FOOTER ── */
+footer{
+  background:rgba(10,17,24,1);
+  border-top:1px solid var(--border);
+  padding:28px 64px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.f-lg{
+  font-family:'Cinzel',serif;
+  font-size:14px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--cream);
+}
+.f-lg span{color:var(--gold);}
+.f-cp{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.2);}
+.f-lk{display:flex;gap:24px;}
+.f-lk a{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.3);text-decoration:none;transition:color .25s;}
+.f-lk a:hover{color:var(--gold);}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .85s ease,transform .85s ease;}
+.rv.in{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  nav{padding:18px 24px;} .n-links{display:none;}
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:110px 24px 80px;}
+  .about-sect{grid-template-columns:1fr;}
+  .ab-left{padding:80px 24px;border-right:none;border-bottom:1px solid rgba(201,168,76,.1);}
+  .ab-right{padding:60px 24px;}
+  .exp-sect,.skills-sect,.edu-sect,.contact-sect{padding:80px 24px;}
+  .acc-head{grid-template-columns:44px 1fr 40px;} .acc-chips{display:none;}
+  .acc-body{padding:0 24px;} .acc-item.open .acc-body{padding:0 24px 36px;}
+  .sk-grid,.edu-grid{grid-template-columns:1fr;}
+  footer{padding:24px;flex-direction:column;gap:16px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<div id="CUR"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="n-logo">M<span>◆</span>A</a>
+  <ul class="n-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="n-badge"><div class="n-dot"></div>Open to Work · STEM OPT</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ornament tl"></div>
+  <div class="hero-ornament br"></div>
+
+  <div class="hero-left">
+    <div class="h-eyebrow">
+      <div class="h-ey-line"></div>
+      <span class="h-ey-txt">Portfolio — 2026</span>
+    </div>
+
+    <h1 class="hero-name">
+      Madan<br><em>Adhikari</em>
+    </h1>
+
+    <div class="hero-divider"></div>
+
+    <p class="hero-title">
+      Data Analyst &nbsp;·&nbsp; Business Intelligence<br>
+      Operations &nbsp;·&nbsp; MBA Graduate
+    </p>
+
+    <p class="hero-tagline">
+      Where 5-star service meets data-driven strategy — I bring both to every organization I join.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#contact" class="b-gold"><span>Hire Me Now</span> →</a>
+      <a href="#experience" class="b-ghost">See My Work ↓</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <!-- Replace with: <img src="photo.jpg" alt="Madan Adhikari" class="hero-photo"> -->
+      <div class="hero-photo-placeholder">
+        <span>◻</span>
+        Your Photo
+      </div>
+      <div class="photo-ring"></div>
+      <div class="avail-badge">◆ Open to Work</div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="h-stat">
+        <div class="h-stat-n">3<sup>+</sup></div>
+        <div class="h-stat-l">Countries</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-n">5<sup>yr</sup></div>
+        <div class="h-stat-l">Experience</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-n">MBA</div>
+        <div class="h-stat-l">Data Analytics</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-n">∞</div>
+        <div class="h-stat-l">Insights</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-bar"></div>
+    <span class="scroll-txt">Scroll</span>
+  </div>
+</section>
+
+<!-- GOLD STRIPE TICKER -->
+<div class="gold-stripe">
+  <div class="stripe-track">
+    <div class="s-item">Data Analytics<span class="s-diamond">◆</span></div>
+    <div class="s-item">SQL &amp; Python<span class="s-diamond">◆</span></div>
+    <div class="s-item">Power BI<span class="s-diamond">◆</span></div>
+    <div class="s-item">Business Intelligence<span class="s-diamond">◆</span></div>
+    <div class="s-item">Hospitality Management<span class="s-diamond">◆</span></div>
+    <div class="s-item">Operations Analysis<span class="s-diamond">◆</span></div>
+    <div class="s-item">Advanced Excel<span class="s-diamond">◆</span></div>
+    <div class="s-item">MBA Graduate<span class="s-diamond">◆</span></div>
+    <div class="s-item">STEM OPT<span class="s-diamond">◆</span></div>
+    <div class="s-item">International Experience<span class="s-diamond">◆</span></div>
+    <div class="s-item">Data Analytics<span class="s-diamond">◆</span></div>
+    <div class="s-item">SQL &amp; Python<span class="s-diamond">◆</span></div>
+    <div class="s-item">Power BI<span class="s-diamond">◆</span></div>
+    <div class="s-item">Business Intelligence<span class="s-diamond">◆</span></div>
+    <div class="s-item">Hospitality Management<span class="s-diamond">◆</span></div>
+    <div class="s-item">Operations Analysis<span class="s-diamond">◆</span></div>
+    <div class="s-item">Advanced Excel<span class="s-diamond">◆</span></div>
+    <div class="s-item">MBA Graduate<span class="s-diamond">◆</span></div>
+    <div class="s-item">STEM OPT<span class="s-diamond">◆</span></div>
+    <div class="s-item">International Experience<span class="s-diamond">◆</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-sect" id="about">
+  <div class="ab-left rv">
+    <div class="sect-eyebrow">
+      <span class="se-num">01</span><div class="se-line"></div><span class="se-txt">About</span>
+    </div>
+    <h2 class="ab-h">Precision<br>meets <em>hospitality.</em></h2>
+    <p class="ab-p">MBA graduate specializing in Data Analytics with real-world experience across three continents — Dubai, Nepal, and the United States. I bring something most analysts don't: I understand people as well as I understand data.</p>
+    <p class="ab-p">From managing operations at a 5-star Dubai hotel to building business reports at Seven Hills Inc., my career has always been about one thing — turning complexity into clarity that drives decisions.</p>
+    <div class="ab-quote">
+      <p>"I don't just report what happened. I show you why it happened — and what to do next."</p>
+    </div>
+    <div class="ab-sig">Madan Adhikari</div>
+  </div>
+
+  <div class="ab-right">
+    <div class="ab-fact rv">
+      <div class="ab-fact-icon">🌍</div>
+      <div class="ab-fact-body">
+        <div class="ab-fact-label">International Background</div>
+        <div class="ab-fact-text">Dubai · Nepal · Austria · USA</div>
+        <div class="ab-fact-sub">Worked across 3 continents, 4 countries</div>
+      </div>
+    </div>
+    <div class="ab-fact rv">
+      <div class="ab-fact-icon">🎓</div>
+      <div class="ab-fact-body">
+        <div class="ab-fact-label">Education</div>
+        <div class="ab-fact-text">MBA · Data Analytics — Atlantis University</div>
+        <div class="ab-fact-sub">BSc Hospitality — Salzburg University, Austria</div>
+      </div>
+    </div>
+    <div class="ab-fact rv">
+      <div class="ab-fact-icon">📍</div>
+      <div class="ab-fact-body">
+        <div class="ab-fact-label">Location & Status</div>
+        <div class="ab-fact-text">Mechanicsburg, Pennsylvania</div>
+        <div class="ab-fact-sub">STEM OPT · Open to Relocate · Available Now</div>
+      </div>
+    </div>
+    <div class="ab-fact rv">
+      <div class="ab-fact-icon">🗣️</div>
+      <div class="ab-fact-body">
+        <div class="ab-fact-label">Languages</div>
+        <div class="ab-fact-text">English · Nepali · Hindi</div>
+        <div class="ab-fact-sub">Spanish · Russian (Basic)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-sect" id="experience">
+  <div class="exp-hdr rv">
+    <h2 class="exp-h">Professional<br><em>Journey.</em></h2>
+    <p class="exp-note">Click any role to read the full story.</p>
+  </div>
+
+  <div class="acc-list">
+
+    <div class="acc-item">
+      <div class="acc-head">
+        <span class="acc-num">01</span>
+        <h3 class="acc-title">
+          Administrative & Operations Analyst
+          <small>Seven Hills Inc. · Mechanicsburg, PA · 2026 – Present</small>
+        </h3>
+        <div class="acc-chips"><span class="a-chip">Current</span><span class="a-chip">Full-time</span></div>
+        <div class="acc-arr">+</div>
+      </div>
+      <div class="acc-body">
+        <p class="acc-desc">Supporting daily administrative and operational activities across departments at Seven Hills Inc. — delivering data-driven insights, business reporting, and process improvements that directly impact efficiency and bottom-line performance.</p>
+        <ul class="acc-bullets">
+          <li>Prepare business reports, maintain documentation, and track key performance metrics</li>
+          <li>Assist in data analysis and process improvement initiatives across departments</li>
+          <li>Coordinate scheduling, compliance documentation, and internal communication</li>
+          <li>Monitor operational workflows to improve efficiency and organizational accuracy</li>
+        </ul>
+        <div class="acc-dtags">
+          <span class="acc-dtag">Operations</span>
+          <span class="acc-dtag">KPI Reporting</span>
+          <span class="acc-dtag">Process Improvement</span>
+          <span class="acc-dtag">Business Documentation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-head">
+        <span class="acc-num">02</span>
+        <h3 class="acc-title">
+          Junior Accountant Assistant
+          <small>Kankai Trading International · Kathmandu, Nepal · Jul 2023 – Jan 2024</small>
+        </h3>
+        <div class="acc-chips"><span class="a-chip">Finance</span><span class="a-chip">Nepal</span></div>
+        <div class="acc-arr">+</div>
+      </div>
+      <div class="acc-body">
+        <p class="acc-desc">Managed financial records, reconciliations, and reporting in a fast-paced trading company. Ensured 100% accuracy of financial data and directly supported senior accountants through monthly close processes, building a foundation of financial discipline that informs my data work today.</p>
+        <ul class="acc-bullets">
+          <li>Maintained financial records, ledgers, and daily transaction entries</li>
+          <li>Supported accounts payable and receivable — timely payments and accurate invoicing</li>
+          <li>Performed bank reconciliations and identified and resolved financial discrepancies</li>
+          <li>Prepared financial reports and assisted month-end closing activities</li>
+        </ul>
+        <div class="acc-dtags">
+          <span class="acc-dtag">Financial Records</span>
+          <span class="acc-dtag">Reconciliation</span>
+          <span class="acc-dtag">Accounts Payable</span>
+          <span class="acc-dtag">Microsoft SQL</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-head">
+        <span class="acc-num">03</span>
+        <h3 class="acc-title">
+          Food & Beverage Operations Associate
+          <small>Grand Cosmopolitan Hotel · Dubai, UAE · Apr 2022 – Jul 2023</small>
+        </h3>
+        <div class="acc-chips"><span class="a-chip">Dubai</span><span class="a-chip">5-Star</span></div>
+        <div class="acc-arr">+</div>
+      </div>
+      <div class="acc-body">
+        <p class="acc-desc">Delivered world-class service at one of Dubai's premier 5-star hotels, serving 500+ guests daily. Developed exceptional operational discipline, data accuracy habits, and cross-cultural communication skills that now give me a unique edge in any business environment.</p>
+        <ul class="acc-bullets">
+          <li>Maintained 5-star quality standards serving 500+ guests per day</li>
+          <li>Operated POS systems and maintained accurate daily sales records</li>
+          <li>Tracked daily revenue, inventory, and operational KPIs</li>
+          <li>Excelled in a multicultural team of 20+ nationalities — Dubai's most demanding market</li>
+        </ul>
+        <div class="acc-dtags">
+          <span class="acc-dtag">POS Systems</span>
+          <span class="acc-dtag">Revenue Tracking</span>
+          <span class="acc-dtag">KPI Monitoring</span>
+          <span class="acc-dtag">Multicultural Leadership</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-sect" id="skills">
+  <div class="sect-eyebrow rv">
+    <span class="se-num">03</span><div class="se-line"></div><span class="se-txt">Technical Expertise</span>
+  </div>
+  <h2 class="exp-h rv" style="margin-top:28px;color:var(--navy)">Built to<br><em style="color:var(--gold)">deliver.</em></h2>
+
+  <div class="sk-grid rv">
+    <div class="sk-card">
+      <div class="sk-ico">📊</div>
+      <div class="sk-nm">Data Analytics</div>
+      <div class="sk-chips">
+        <span class="sk-chip">SQL</span>
+        <span class="sk-chip">Python</span>
+        <span class="sk-chip">R Programming</span>
+        <span class="sk-chip">Statistical Analysis</span>
+        <span class="sk-chip">Predictive Analytics</span>
+        <span class="sk-chip">Data Mining</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-ico">📈</div>
+      <div class="sk-nm">Business Intelligence</div>
+      <div class="sk-chips">
+        <span class="sk-chip">Power BI</span>
+        <span class="sk-chip">Google Analytics</span>
+        <span class="sk-chip">Dashboard Creation</span>
+        <span class="sk-chip">KPI Reporting</span>
+        <span class="sk-chip">Market Analysis</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-ico">💼</div>
+      <div class="sk-nm">Advanced Excel</div>
+      <div class="sk-chips">
+        <span class="sk-chip">Pivot Tables</span>
+        <span class="sk-chip">VLOOKUP</span>
+        <span class="sk-chip">Dashboards</span>
+        <span class="sk-chip">Financial Modeling</span>
+        <span class="sk-chip">Data Automation</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-ico">🏨</div>
+      <div class="sk-nm">Hospitality Operations</div>
+      <div class="sk-chips">
+        <span class="sk-chip">5-Star Service</span>
+        <span class="sk-chip">Revenue Management</span>
+        <span class="sk-chip">POS Systems</span>
+        <span class="sk-chip">Guest Relations</span>
+        <span class="sk-chip">Team Management</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-ico">⚙️</div>
+      <div class="sk-nm">Business Operations</div>
+      <div class="sk-chips">
+        <span class="sk-chip">Process Improvement</span>
+        <span class="sk-chip">Compliance</span>
+        <span class="sk-chip">Workflow Management</span>
+        <span class="sk-chip">Financial Reporting</span>
+        <span class="sk-chip">Documentation</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-ico">🌐</div>
+      <div class="sk-nm">Languages & Soft Skills</div>
+      <div class="sk-chips">
+        <span class="sk-chip">English — Professional</span>
+        <span class="sk-chip">Nepali — Native</span>
+        <span class="sk-chip">Hindi — Professional</span>
+        <span class="sk-chip">Cross-Cultural Communication</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="edu-sect" id="education">
+  <div class="sect-eyebrow rv">
+    <span class="se-num">04</span><div class="se-line"></div><span class="se-txt">Education</span>
+  </div>
+  <h2 class="exp-h rv" style="margin-top:28px;color:var(--navy)">Academic<br><em style="color:var(--gold)">Foundation.</em></h2>
+
+  <div class="edu-grid rv">
+    <div class="edu-card">
+      <div class="edu-badge">◆ Graduate Degree</div>
+      <div class="edu-deg">Master of Business Administration — Data Analytics</div>
+      <div class="edu-school">Atlantis University · Miami, Florida</div>
+      <div class="edu-year">Graduated 2025</div>
+      <div class="edu-note">Data Mining · Business Intelligence · Statistical Analysis · Database Management · Predictive Analytics · Financial Data Analysis. Key projects: Customer segmentation analysis, sales forecasting models, operational dashboards, market basket analysis.</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-badge">◆ Undergraduate Degree</div>
+      <div class="edu-deg">Bachelor of Science — Hospitality Management</div>
+      <div class="edu-school">Salzburg University of Applied Sciences · Austria</div>
+      <div class="edu-year">Graduated 2023</div>
+      <div class="edu-note">International academic experience in Salzburg, Austria. Research in multicultural team performance, hotel operations, financial performance analysis using KPIs, and customer satisfaction strategy development.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sect" id="contact">
+  <p class="c-ey">05 — Let's Connect</p>
+  <h2 class="c-h rv">Ready to<br><em>deliver</em><br>results.</h2>
+  <p class="c-sub rv">
+    MBA Data Analyst with <strong>international experience across 3 continents.</strong> STEM OPT authorized. Open to Data Analyst, Business Analyst, Operations, and Hospitality Management roles across the United States.
+  </p>
+  <a href="mailto:madanadhikari76@gmail.com" class="c-email rv">madanadhikari76@gmail.com</a>
+  <div class="c-btns rv">
+    <a href="https://linkedin.com/in/madan-adhikari-92742b228" target="_blank" class="b-gold"><span>LinkedIn</span> ↗</a>
+    <a href="tel:+19549402549" class="b-ghost">+1 (954) 940-2549</a>
+    <a href="mailto:madanadhikari76@gmail.com" class="b-ghost">Email Me</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-lg">Madan <span>◆</span> Adhikari</div>
+  <div class="f-cp">© 2026 — All Rights Reserved</div>
+  <div class="f-lk">
+    <a href="https://linkedin.com/in/madan-adhikari-92742b228" target="_blank">LinkedIn</a>
+    <a href="mailto:madanadhikari76@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+const C=document.getElementById('CUR');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){cx+=(mx-cx)*.16;cy+=(my-cy)*.16;C.style.left=cx+'px';C.style.top=cy+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.acc-head,.sk-card,.s-box,.edu-card,.h-stat,.ab-fact').forEach(el=>{
+  el.addEventListener('mouseenter',()=>C.classList.add('on'));
+  el.addEventListener('mouseleave',()=>C.classList.remove('on'));
+});
+document.querySelectorAll('.acc-head').forEach(h=>{
+  h.addEventListener('click',()=>{
+    const it=h.closest('.acc-item'),was=it.classList.contains('open');
+    document.querySelectorAll('.acc-item.open').forEach(i=>i.classList.remove('open'));
+    if(!was)it.classList.add('open');
+  });
+});
+const els=document.querySelectorAll('.rv');
+const ob=new IntersectionObserver(es=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*65);ob.unobserve(e.target);}});},{threshold:.1});
+els.forEach(el=>ob.observe(el));
+</script>
+</body>
+</html>
